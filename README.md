@@ -66,10 +66,10 @@ flowchart TD
 
 ## How to Use
 **No installation required** — it is a standalone `.exe` file. Just double-click once and it keeps protecting your PC in the background.
-1. Download **`Windows_Thermal_Protection_v4.1.zip`** from the **[Releases](https://github.com/SureshJonna/Windows-Thermal-Protection-Tool/releases)** page and extract **`Windows_Thermal_Protection_v4.1.exe`**.
+1. Download **`Windows_Thermal_Protection_v4.2.zip`** from the **[Releases](https://github.com/SureshJonna/Windows-Thermal-Protection-Tool/releases)** page and extract **`Windows_Thermal_Protection_v4.2.exe`**.
 2. *(Optional, for AMD Ryzen 80 °C hardware cap)* On first run on an AMD Ryzen PC, the tool checks if **[Universal x86 Tuning Utility (UXTU)](https://amdaputuningutility.com/)** and **PawnIO** are already installed—if they are, it shows a confirmation and **Next >** button; if missing, you can click **Yes** to auto-download or **No** to use Windows Thermal Protection alone.
-3. Double-click **`Windows_Thermal_Protection_v4.1.exe`** and click **Yes** on the Administrator (UAC) prompt.
-4. The **Live Thermal Dashboard** opens confirming *"Your PC is being protected from heating"*, showing live temperatures, Normal vs. Cooling status, Power Plan & CPU Max Speed %, UXTU/PawnIO status, Startup Task status, and recent logs. You can close the dashboard at any time—protection keeps running silently in the background.
+3. Double-click **`Windows_Thermal_Protection_v4.2.exe`** and click **Yes** on the Administrator (UAC) prompt. A top-most loading splash screen with a progress bar appears while protection initializes.
+4. The **Live Thermal Dashboard** opens confirming *"Your PC is being protected from heating"*, showing live temperatures (`°C`), Normal vs. Cooling status, Power Plan & CPU Max Speed %, UXTU/PawnIO status, Startup Task status, and recent logs. You can close the dashboard at any time—protection keeps running silently in the background.
 
 ---
 

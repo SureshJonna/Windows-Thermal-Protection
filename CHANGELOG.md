@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## v4.2 (2026-12-06)
+- Added an **always-on-top loading splash screen** with a live progress bar (`0% - 100%`) so users see immediate feedback while thermal protection initializes.
+- Added proper degree Celsius symbol (`°C`) across all temperature readings, thresholds, and alerts.
+
 ## v4.1 (2026-12-06)
 - Added pre-check for **UXTU and PawnIO**: displays *"UXTU and PawnIO are already installed"* with a **Next >** button when both are present, and only prompts to install missing components.
 - Updated Dashboard to clearly state *"Your PC is being protected from heating"* and *"You can close this window - thermal protection keeps running silently in the background and will not let the temperature go above 80 C."*

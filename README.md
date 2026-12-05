@@ -65,10 +65,11 @@ flowchart TD
 ---
 
 ## How to Use
-1. Download **`Windows_Thermal_Protection_v3.2.zip`** from the **[Releases](https://github.com/SureshJonna/Windows-Thermal-Protection/releases)** page and extract **`Windows_Thermal_Protection_v3.2.vbs`** (a single self-contained file—no separate `.ps1` file needed).
-2. *(Optional, for AMD Ryzen 80 °C hardware cap)* Install **[Universal x86 Tuning Utility (UXTU)](https://amdaputuningutility.com/)** (and **PawnIO** if prompted by UXTU).
-3. Double-click **`Windows_Thermal_Protection_v3.2.vbs`** and click **Yes** on the Administrator (UAC) prompt.
-4. A pop-up will confirm that background protection is active at logon and display your current temperatures.
+**No installation required** — it is a standalone `.exe` file. Just double-click once and it keeps protecting your PC in the background.
+1. Download **`Windows_Thermal_Protection_v4.0.zip`** from the **[Releases](https://github.com/SureshJonna/Windows-Thermal-Protection-Tool/releases)** page and extract **`Windows_Thermal_Protection_v4.exe`**.
+2. *(Optional, for AMD Ryzen 80 °C hardware cap)* On first run on an AMD Ryzen PC, click **Yes** if you want the tool to auto-download **[Universal x86 Tuning Utility (UXTU)](https://amdaputuningutility.com/)** and **PawnIO**—or click **No** to use Windows Thermal Protection alone.
+3. Double-click **`Windows_Thermal_Protection_v4.exe`** and click **Yes** on the Administrator (UAC) prompt.
+4. A **Live Thermal Dashboard** opens showing your current System Thermal Zone & NVIDIA GPU temperatures, Normal vs. Cooling status, Power Plan & CPU Max Throttle %, UXTU/PawnIO status, Startup Task status, and recent activity logs. Closing the dashboard leaves background protection running silently (and auto-starting at Windows logon).
 
 ---
 

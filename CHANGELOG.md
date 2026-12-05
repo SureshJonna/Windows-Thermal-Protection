@@ -1,5 +1,11 @@
 ﻿# Changelog
 
+## v4.0 (2026-12-06)
+- Compiled a standalone native Windows executable (`v4/Windows_Thermal_Protection_v4.exe`) — **no installation required**, just double-click once to run silently in the background.
+- Added a **Live Thermal Dashboard** GUI showing System Thermal Zone & NVIDIA GPU temperatures, Normal vs. Cooling status, Power Plan & CPU Max Throttle %, UXTU/PawnIO status, Startup Task status, and recent activity logs.
+- Fixed VBScript `800A0414` (`Cannot use parentheses when calling a Sub`) compilation error in `v3.1` and `v3.2` `.vbs` files.
+- Renamed repository to `Windows-Thermal-Protection-Tool`.
+
 ## v3.2 (2026-12-06)
 - Added `SCHEME_CURRENT` fallback for OEM Windows PCs that hide the standard Balanced power plan GUID.
 - Added automatic cleanup of duplicate `/monitor` instances when re-run.

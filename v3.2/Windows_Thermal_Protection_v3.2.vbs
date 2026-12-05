@@ -18,9 +18,9 @@ If Err.Number = 0 Then isAdmin = True
 On Error GoTo 0
 If Not isAdmin Then
     If mode = "InstallAndCheck" Then
-        askAdmin = shell.Popup("Windows Thermal Protection needs Administrator permission to configure Windows power plans, set up the background startup task, and install optional UXTU/PawnIO." & vbCrLf & vbCrLf & "Do you want to run as Administrator now?", 0, "Windows Thermal Protection v3.2 ? Administrator Required", 36)
+        askAdmin = shell.Popup("Windows Thermal Protection needs Administrator permission to configure Windows power plans, set up the background startup task, and install optional UXTU/PawnIO." & vbCrLf & vbCrLf & "Do you want to run as Administrator now?", 0, "Windows Thermal Protection v3.2 - Administrator Required", 36)
         If askAdmin <> 6 Then
-            shell.Popup("Setup cancelled. Administrator permission is required to install and run Windows Thermal Protection.", 10, "Windows Thermal Protection v3.2", 48)
+            Call shell.Popup("Setup cancelled. Administrator permission is required to install and run Windows Thermal Protection.", 10, "Windows Thermal Protection v3.2", 48)
             WScript.Quit
         End If
     End If
@@ -31,7 +31,7 @@ If Not isAdmin Then
     On Error Resume Next
     app.ShellExecute "wscript.exe", """" & WScript.ScriptFullName & """" & arg, "", "runas", 0
     If Err.Number <> 0 And mode = "InstallAndCheck" Then
-        shell.Popup("Administrator permission was declined. Please run the tool again and click Yes on the UAC prompt.", 10, "Windows Thermal Protection v3.2", 48)
+        Call shell.Popup("Administrator permission was declined. Please run the tool again and click Yes on the UAC prompt.", 10, "Windows Thermal Protection v3.2", 48)
     End If
     On Error GoTo 0
     WScript.Quit

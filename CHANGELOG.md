@@ -1,5 +1,10 @@
 ﻿# Changelog
 
+## v4.1 (2026-12-06)
+- Added pre-check for **UXTU and PawnIO**: displays *"UXTU and PawnIO are already installed"* with a **Next >** button when both are present, and only prompts to install missing components.
+- Updated Dashboard to clearly state *"Your PC is being protected from heating"* and *"You can close this window - thermal protection keeps running silently in the background and will not let the temperature go above 80 C."*
+- Fixed Dashboard GroupBox `&` mnemonic and footer URL wrapping.
+
 ## v4.0 (2026-12-06)
 - Compiled a standalone native Windows executable (`v4/Windows_Thermal_Protection_v4.exe`) — **no installation required**, just double-click once to run silently in the background.
 - Added a **Live Thermal Dashboard** GUI showing System Thermal Zone & NVIDIA GPU temperatures, Normal vs. Cooling status, Power Plan & CPU Max Throttle %, UXTU/PawnIO status, Startup Task status, and recent activity logs.

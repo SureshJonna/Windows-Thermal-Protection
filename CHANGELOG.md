@@ -1,5 +1,8 @@
 ﻿# Changelog
 
+## v3.1 (2026-12-06)
+- Added a friendly pre-UAC **Yes/No** prompt explaining why Administrator permission is needed, plus a clear notice if UAC is declined (`v3.1/Windows_Thermal_Protection_v3.1.vbs`).
+
 ## v3.0 (2026-12-06)
 - Added automatic **UXTU + PawnIO** setup option on AMD Ryzen PCs (`v3/Windows_Thermal_Protection_v3.vbs`) with a guided fallback pop-up if manual/Admin steps are needed.
 - Added **Credits & Third-Party Tools** section acknowledging **JamesCJ60** (UXTU) and **namazso** (PawnIO).

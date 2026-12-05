@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## v2.0 (2026-12-06)
+- Added optional, interactive **Yes/No UXTU auto-installer** (`v2/Windows_Thermal_Protection_v2.vbs`) for AMD Ryzen PCs, clearly explaining the benefit of UXTU + Windows Thermal Protection together and the Windows-only alternative if skipped.
+- Graceful offline/error fallback: if UXTU download fails or is skipped, Windows Thermal Protection still runs automatically.
+- Organized versions into `v1/` and `v2/` subfolders.
+
 ## v1.0 (2026-12-06)
-- Bundled thermal guard, UXTU 80 °C cap, and silent startup registration into a single portable tool (`Windows_Thermal_Protection.vbs` + `Windows_Thermal_Protection.ps1`).
-- Removed all hardcoded folder paths (uses `$PSScriptRoot` and auto-detection for UXTU and `nvidia-smi`).
+- Bundled thermal guard, optional UXTU 80 °C cap, and silent startup registration into a single standalone file (`v1/Windows_Thermal_Protection_v1.vbs`) with zero hardcoded paths.

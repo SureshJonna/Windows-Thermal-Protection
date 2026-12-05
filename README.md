@@ -43,6 +43,10 @@ During heavy workloads (local AI models, video processing, or aggressive backgro
 3. **Emergency Cooling Mode (≥ 80 °C):** Switches to the **Balanced** power plan, caps max CPU to **60%** (55% on battery), closes safe background clutter (e.g., Discord, Spotify, OneDrive, Teams, Steam, qBittorrent), lowers CPU priority on heavy non-AI hogs (while protecting AI/work apps), and shows a tray alert.
 4. **Automatic Recovery (≤ 68 °C):** Restores normal **Balanced** CPU speed (100% AC / 90% battery) once the PC cools down.
 
+### UXTU vs. Windows Thermal Protection (Why Both Together Are Best)
+- **Windows Thermal Protection alone (No UXTU needed):** Works out of the box on any Windows 10/11 PC. Watches temperatures every 30 seconds and caps Windows CPU power to 60% + closes background clutter at ≥ 80 °C.
+- **UXTU + Windows Thermal Protection together (Recommended for AMD Ryzen):** UXTU adds a **hardware-level 80 °C temperature limit** directly on the AMD Ryzen processor, keeping temperatures smoother *before* Windows even needs to throttle to 60%—while Windows Thermal Protection acts as a backup safety net.
+- In **v2.0**, if UXTU is not installed on an AMD Ryzen PC, a **Yes/No pop-up** explains this choice and lets you auto-download UXTU with one click—or click **No** to use Windows Thermal Protection alone.
 ---
 
 ## How It Works
@@ -61,9 +65,9 @@ flowchart TD
 ---
 
 ## How to Use
-1. Download **`Windows_Thermal_Protection_v1.0.zip`** from the **[Releases](https://github.com/SureshJonna/Windows-Thermal-Protection/releases)** page and extract **`Windows_Thermal_Protection.vbs`** (a single self-contained file—no separate `.ps1` file needed).
+1. Download **`Windows_Thermal_Protection_v2.0.zip`** from the **[Releases](https://github.com/SureshJonna/Windows-Thermal-Protection/releases)** page and extract **`Windows_Thermal_Protection_v2.vbs`** (a single self-contained file—no separate `.ps1` file needed).
 2. *(Optional, for AMD Ryzen 80 °C hardware cap)* Install **[Universal x86 Tuning Utility (UXTU)](https://amdaputuningutility.com/)** (and **PawnIO** if prompted by UXTU).
-3. Double-click **`Windows_Thermal_Protection.vbs`** and click **Yes** on the Administrator (UAC) prompt.
+3. Double-click **`Windows_Thermal_Protection_v2.vbs`** and click **Yes** on the Administrator (UAC) prompt.
 4. A pop-up will confirm that background protection is active at logon and display your current temperatures.
 
 ---

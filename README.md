@@ -1,4 +1,4 @@
-﻿# Windows Thermal Protection
+﻿# Windows Thermal Protection Tool
 
 **Automated thermal protection for Windows 10/11 PCs (desktops, laptops, and Windows tablets) that prevents overheating and unexpected shutdowns—while keeping your active AI and work apps running.**
 

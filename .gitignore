@@ -1,0 +1,7 @@
+﻿*.log
+*.tmp
+*.lnk
+*.exe
+UXTU/
+Thumbs.db
+desktop.ini

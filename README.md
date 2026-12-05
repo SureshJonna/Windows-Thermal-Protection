@@ -1,0 +1,93 @@
+﻿# Windows Thermal Protection
+
+**Automated thermal protection for Windows 10/11 PCs (desktops, laptops, and Windows tablets) that prevents overheating and unexpected shutdowns—while keeping your active AI and work apps running.**
+
+- **Author:** Suresh Jonnalagadda
+- **Platform:** Windows 10 / Windows 11 (64-bit)
+- **Tested On:** Windows 11 Pro (64-bit), **AMD Ryzen** processor + **NVIDIA GeForce GTX 1650** GPU (with UXTU for Ryzen 80 °C hardware cap)
+- **License:** All Rights Reserved (Personal Use Only)
+
+---
+
+## Who This Tool Is For (and Who It Is Not For)
+- **Who it IS for:**
+  - Windows 10/11 PC users (laptops, desktops, and Windows tablets—especially **AMD Ryzen + NVIDIA** systems) whose PC overheats or suddenly shuts down under heavy load.
+  - Users running **local AI tools, coding, or video/rendering workloads** who want automatic cooling without closing or slowing down their main AI/work apps.
+  - Anyone who wants **one-click, set-and-forget protection** without needing to manually monitor temperatures.
+- **Who it is NOT for:**
+  - **macOS or Linux** users.
+  - **Intel-only or AMD-GPU-only** systems (not tested on those).
+  - PCs with **physical cooling damage** (broken fans, clogged vents, or dried thermal paste).
+---
+
+## Tested Hardware & Compatibility
+Please check this before downloading so you know whether it fits your system:
+- **Tested & Verified On:** Windows 11 Pro with **AMD Ryzen CPU** + **NVIDIA GPU** (and optional **UXTU**).
+- **General Windows 10/11 PCs (Desktops / Laptops / Tablets):** The core Windows Thermal Guard (ACPI thermal zone monitoring + automatic 60% CPU throttling + background app cleanup) uses built-in Windows tools (`powercfg`, `WMI`).
+- **What Is Hardware-Specific:**
+  - **UXTU 80 °C hardware cap (`--tctl-temp=80`)** is for **AMD Ryzen** processors only (automatically skipped if UXTU is not installed).
+  - **GPU temperature reading (`nvidia-smi`)** is for **NVIDIA** GPUs only (automatically skipped if no NVIDIA GPU/driver is present).
+- **Not Tested / Not Supported:**
+  - Not tested on **Intel-only** or **AMD-GPU-only** systems.
+  - Does **not** work on **macOS** or **Linux**.
+  - Does **not** fix hardware cooling failures (broken fans, dried thermal paste, or blocked vents).
+
+---
+
+## Background & What Problem This Tool Fixes
+During heavy workloads (local AI models, video processing, or aggressive background updaters), a Windows PC's CPU and GPU temperatures can spike past **80–95 °C**, causing severe thermal throttling or **sudden unexpected shutdowns** right in the middle of work.
+
+**Windows Thermal Protection** was built to stop those thermal crashes automatically without killing your important work or AI apps:
+1. **Optional Ryzen 80 °C Cap (UXTU):** If **Universal x86 Tuning Utility (UXTU)** is installed (or placed in a `UXTU\` subfolder), it applies `--tctl-temp=80` at startup.
+2. **Continuous Sensor Guard:** Checks Windows ACPI thermal sensors and NVIDIA GPU temperatures every **30 seconds**.
+3. **Emergency Cooling Mode (≥ 80 °C):** Switches to the **Balanced** power plan, caps max CPU to **60%** (55% on battery), closes safe background clutter (e.g., Discord, Spotify, OneDrive, Teams, Steam, qBittorrent), lowers CPU priority on heavy non-AI hogs (while protecting AI/work apps), and shows a tray alert.
+4. **Automatic Recovery (≤ 68 °C):** Restores normal **Balanced** CPU speed (100% AC / 90% battery) once the PC cools down.
+
+---
+
+## How It Works
+
+```mermaid
+flowchart TD
+    A["Double-click Windows_Thermal_Protection.vbs"] --> B["Registers & starts silent logon task"]
+    B --> C["Applies UXTU 80 C cap (if AMD Ryzen + UXTU present)"]
+    C --> D["Checks CPU + NVIDIA GPU temps every 30s"]
+    D -- "Temp >= 80 C" --> E["Cap CPU to 60%, close background clutter, alert user"]
+    D -- "Temp <= 68 C" --> F["Restore 100% AC / 90% DC Balanced mode"]
+    E --> D
+    F --> D
+```
+
+---
+
+## How to Use
+1. Download **`Windows_Thermal_Protection_v1.0.zip`** from the **[Releases](https://github.com/SureshJonna/Windows-Thermal-Protection/releases)** page and extract **`Windows_Thermal_Protection.vbs`** (a single self-contained file—no separate `.ps1` file needed).
+2. *(Optional, for AMD Ryzen 80 °C hardware cap)* Install **[Universal x86 Tuning Utility (UXTU)](https://amdaputuningutility.com/)** (and **PawnIO** if prompted by UXTU).
+3. Double-click **`Windows_Thermal_Protection.vbs`** and click **Yes** on the Administrator (UAC) prompt.
+4. A pop-up will confirm that background protection is active at logon and display your current temperatures.
+
+---
+
+## Edge Cases & Limitations
+- **Zero hardcoded paths:** Uses `$PSScriptRoot`, so it works from any folder on any Windows 10/11 PC.
+- **Protected AI & work apps:** Processes such as `ollama`, `python`, `node`, `LM Studio`, `AnythingLLM`, `Claude`, `ChatGPT`, `Topaz`, and `ProcessLasso` are never closed or throttled.
+- **No UXTU or NVIDIA GPU:** If UXTU or `nvidia-smi` is missing, the tool skips them cleanly and continues protecting via Windows power-plan throttling and ACPI sensors.
+- **Requires Administrator rights:** Needed to modify Windows power plans (`powercfg`) and register the logon Task Scheduler job.
+
+---
+
+## What Happens After You Run It (Background Task & Startup)
+- **You only need to run it once:** You do **not** need to double-click the file every time you turn on your PC.
+- **No Windows Service is installed:** It does **not** create a permanent Windows Service. Instead, it registers a lightweight **Windows Task Scheduler** task named **`Windows-Thermal-Protection`** that starts silently when you sign in (`AtLogOn`) and checks temperatures every 30 seconds.
+- **How to stop or remove it anytime:** Open **Task Scheduler**, right-click **`Windows-Thermal-Protection`**, and choose **Disable** or **Delete**.
+---
+
+## Dependencies, Download Links & Alternatives
+Nothing extra is required to run the core Windows Thermal Guard, but optional tools unlock extra hardware-level protection:
+
+| Dependency | Required? | Download Link | What Happens If Not Installed (Alternative) |
+| :--- | :--- | :--- | :--- |
+| **Universal x86 Tuning Utility (UXTU)** | Optional *(AMD Ryzen only)* | [UXTU Releases (GitHub)](https://github.com/JamesCJ60/Universal-x86-Tuning-Utility/releases) | Skipped automatically. The tool still protects your PC using **Windows Power-Plan throttling** (caps CPU to 60% and closes background clutter at ≥ 80 °C). |
+| **PawnIO Driver** | Optional *(only if UXTU prompts for it)* | [PawnIO Setup (GitHub)](https://github.com/namazso/PawnIO.Setup/releases) | UXTU cannot apply Ryzen hardware limits; the tool falls back to **Windows Power-Plan throttling** automatically. |
+| **NVIDIA Graphics Driver (`nvidia-smi`)** | Optional *(NVIDIA GPUs only)* | [NVIDIA Driver Downloads](https://www.nvidia.com/Download/index.aspx) | Skipped automatically. The tool monitors **Windows ACPI CPU thermal sensors** instead. |
+| **PowerShell, `wscript`, `powercfg`, Task Scheduler** | Built-in *(Windows 10/11)* | Already included in Windows | No installation needed. |

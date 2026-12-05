@@ -46,7 +46,7 @@ During heavy workloads (local AI models, video processing, or aggressive backgro
 ### UXTU vs. Windows Thermal Protection (Why Both Together Are Best)
 - **Windows Thermal Protection alone (No UXTU needed):** Works out of the box on any Windows 10/11 PC. Watches temperatures every 30 seconds and caps Windows CPU power to 60% + closes background clutter at ≥ 80 °C.
 - **UXTU + Windows Thermal Protection together (Recommended for AMD Ryzen):** UXTU adds a **hardware-level 80 °C temperature limit** directly on the AMD Ryzen processor, keeping temperatures smoother *before* Windows even needs to throttle to 60%—while Windows Thermal Protection acts as a backup safety net.
-- In **v2.0**, if UXTU is not installed on an AMD Ryzen PC, a **Yes/No pop-up** explains this choice and lets you auto-download UXTU with one click—or click **No** to use Windows Thermal Protection alone.
+- In **v3.0**, if UXTU or PawnIO is not installed on an AMD Ryzen PC, a **Yes/No pop-up** explains this choice and lets you auto-download UXTU with one click—or click **No** to use Windows Thermal Protection alone.
 ---
 
 ## How It Works
@@ -65,9 +65,9 @@ flowchart TD
 ---
 
 ## How to Use
-1. Download **`Windows_Thermal_Protection_v2.0.zip`** from the **[Releases](https://github.com/SureshJonna/Windows-Thermal-Protection/releases)** page and extract **`Windows_Thermal_Protection_v2.vbs`** (a single self-contained file—no separate `.ps1` file needed).
+1. Download **`Windows_Thermal_Protection_v3.0.zip`** from the **[Releases](https://github.com/SureshJonna/Windows-Thermal-Protection/releases)** page and extract **`Windows_Thermal_Protection_v3.vbs`** (a single self-contained file—no separate `.ps1` file needed).
 2. *(Optional, for AMD Ryzen 80 °C hardware cap)* Install **[Universal x86 Tuning Utility (UXTU)](https://amdaputuningutility.com/)** (and **PawnIO** if prompted by UXTU).
-3. Double-click **`Windows_Thermal_Protection_v2.vbs`** and click **Yes** on the Administrator (UAC) prompt.
+3. Double-click **`Windows_Thermal_Protection_v3.vbs`** and click **Yes** on the Administrator (UAC) prompt.
 4. A pop-up will confirm that background protection is active at logon and display your current temperatures.
 
 ---
@@ -95,3 +95,10 @@ Nothing extra is required to run the core Windows Thermal Guard, but optional to
 | **PawnIO Driver** | Optional *(only if UXTU prompts for it)* | [PawnIO Setup (GitHub)](https://github.com/namazso/PawnIO.Setup/releases) | UXTU cannot apply Ryzen hardware limits; the tool falls back to **Windows Power-Plan throttling** automatically. |
 | **NVIDIA Graphics Driver (`nvidia-smi`)** | Optional *(NVIDIA GPUs only)* | [NVIDIA Driver Downloads](https://www.nvidia.com/Download/index.aspx) | Skipped automatically. The tool monitors **Windows ACPI CPU thermal sensors** instead. |
 | **PowerShell, `wscript`, `powercfg`, Task Scheduler** | Built-in *(Windows 10/11)* | Already included in Windows | No installation needed. |
+
+---
+
+## Credits & Third-Party Tools
+- **Windows Thermal Protection** — Created by **Suresh Jonnalagadda**
+- **Universal x86 Tuning Utility (UXTU)** — Created by **[JamesCJ60](https://github.com/JamesCJ60/Universal-x86-Tuning-Utility)**
+- **PawnIO Driver** — Created by **[namazso](https://github.com/namazso/PawnIO.Setup)**

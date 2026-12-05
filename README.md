@@ -35,7 +35,7 @@ Please check this before downloading so you know whether it fits your system:
 ---
 
 ## Background & What Problem This Tool Fixes
-During heavy workloads (local AI models, video processing, or aggressive background updaters), a Windows PC's CPU and GPU temperatures can spike past **80–95 °C**, causing severe thermal throttling or **sudden unexpected shutdowns** right in the middle of work.
+During heavy workloads (local AI models, video processing, or aggressive background updaters), a Windows PC's CPU and GPU temperatures can spike past **80–95 °C**, causing severe thermal throttling or **sudden unexpected shutdowns and Blue Screen of Death (BSOD) crashes** right in the middle of work.
 
 **Windows Thermal Protection** was built to stop those thermal crashes automatically without killing your important work or AI apps:
 1. **Optional Ryzen 80 °C Cap (UXTU):** If **Universal x86 Tuning Utility (UXTU)** is installed (or placed in a `UXTU\` subfolder), it applies `--tctl-temp=80` at startup.
@@ -65,9 +65,9 @@ flowchart TD
 ---
 
 ## How to Use
-1. Download **`Windows_Thermal_Protection_v3.1.zip`** from the **[Releases](https://github.com/SureshJonna/Windows-Thermal-Protection/releases)** page and extract **`Windows_Thermal_Protection_v3.1.vbs`** (a single self-contained file—no separate `.ps1` file needed).
+1. Download **`Windows_Thermal_Protection_v3.2.zip`** from the **[Releases](https://github.com/SureshJonna/Windows-Thermal-Protection/releases)** page and extract **`Windows_Thermal_Protection_v3.2.vbs`** (a single self-contained file—no separate `.ps1` file needed).
 2. *(Optional, for AMD Ryzen 80 °C hardware cap)* Install **[Universal x86 Tuning Utility (UXTU)](https://amdaputuningutility.com/)** (and **PawnIO** if prompted by UXTU).
-3. Double-click **`Windows_Thermal_Protection_v3.1.vbs`** and click **Yes** on the Administrator (UAC) prompt.
+3. Double-click **`Windows_Thermal_Protection_v3.2.vbs`** and click **Yes** on the Administrator (UAC) prompt.
 4. A pop-up will confirm that background protection is active at logon and display your current temperatures.
 
 ---
@@ -76,6 +76,8 @@ flowchart TD
 - **Zero hardcoded paths:** Uses `$PSScriptRoot`, so it works from any folder on any Windows 10/11 PC.
 - **Protected AI & work apps:** Processes such as `ollama`, `python`, `node`, `LM Studio`, `AnythingLLM`, `Claude`, `ChatGPT`, `Topaz`, and `ProcessLasso` are never closed or throttled.
 - **No UXTU or NVIDIA GPU:** If UXTU or `nvidia-smi` is missing, the tool skips them cleanly and continues protecting via Windows power-plan throttling and ACPI sensors.
+- **Custom OEM power plans:** Falls back to `SCHEME_CURRENT` if the standard Balanced power plan GUID is hidden by the PC manufacturer.
+- **Duplicate monitor protection:** Re-running the tool automatically stops any older background monitor instance before starting a fresh one.
 - **Requires Administrator rights:** Needed to modify Windows power plans (`powercfg`) and register the logon Task Scheduler job.
 
 ---

@@ -1,5 +1,10 @@
 ﻿# Changelog
 
+## v3.2 (2026-12-06)
+- Added `SCHEME_CURRENT` fallback for OEM Windows PCs that hide the standard Balanced power plan GUID.
+- Added automatic cleanup of duplicate `/monitor` instances when re-run.
+- Updated `README.md` to explicitly cover heat-related **Blue Screen of Death (BSOD)** and sudden shutdown prevention.
+
 ## v3.1 (2026-12-06)
 - Added a friendly pre-UAC **Yes/No** prompt explaining why Administrator permission is needed, plus a clear notice if UAC is declined (`v3.1/Windows_Thermal_Protection_v3.1.vbs`).
 
